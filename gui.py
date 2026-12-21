@@ -1,14 +1,24 @@
 """GUI (samo tkinter). Pokretanje:  python gui.py"""
-import gc
+import json
+import os
+import queue
+import subprocess
+import sys
 import threading
 import time
 import tkinter as tk
+from tkinter import filedialog, messagebox
 
 import engine as E
 
 # IZGLED: ovdje mijenjas boje, velicinu i naslov.
 TITLE = "Suhozid: Breakthrough"
-CELL = 70
+CELL = 64
+STRIP = 34               # traka za pojedene pjesake iznad i ispod table
+PAUSE_MS = 500           # pauza izmedju poteza kad igraju dva agenta
+LIMIT = 5.0              # vrijeme po potezu (s)
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUR_AGENT = os.path.join(HERE, "nas_agent.py")
 FONT = "Georgia"
 THEMES = {
     "Kamen i more": dict(bg="#12343b", panel="#1b464f", text="#eef4f2", light="#d9d5c7",
@@ -23,138 +33,235 @@ THEMES = {
 }
 
 
+class Player:
+    """Agent u zasebnom procesu, pa prozor ne koci dok on razmislja."""
+
+    def __init__(self, path):
+        self.proc = subprocess.Popen(
+            [sys.executable, "-u", os.path.join(HERE, "most.py"), path],
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True,
+            cwd=os.path.dirname(path))
+        self.replies = queue.Queue()
+        threading.Thread(target=self.read, daemon=True).start()
+
+    def read(self):
+        for line in self.proc.stdout:
+            self.replies.put(json.loads(line))
+        self.replies.put({"greska": "agent se ugasio"})
+
+    def ask(self, st):
+        W, B, X = st[:3]
+        cells = ["W" if W >> q & 1 else "B" if B >> q & 1 else "X" if X >> q & 1 else "."
+                 for q in range(64)]
+        data = {"tabla": ["".join(cells[r:r + 8]) for r in range(0, 64, 8)],
+                "boja": "crni" if st[7] else "bijeli",
+                "povlacenja": {"bijeli": st[3], "crni": st[4]},
+                "barikade": {"bijeli": st[5], "crni": st[6]}}
+        try:
+            self.proc.stdin.write(json.dumps(data) + "\n")
+            self.proc.stdin.flush()
+        except OSError:
+            pass                          # citac ce javiti da je proces ugasen
+
+    def close(self):
+        self.proc.kill()
+
+
 class App:
     def __init__(self, root):
         self.root = root
         root.title(TITLE)
         root.resizable(False, False)
+        root.protocol("WM_DELETE_WINDOW", self.quit)
         self.theme = tk.StringVar(value=next(iter(THEMES)))
-        self.color = tk.IntVar(value=0)          # boja agenta
+        self.color = tk.IntVar(value=0)          # boja naseg agenta
+        self.mode = tk.IntVar(value=0)           # 0 covjek, 1 drugi agent
+        self.paused = tk.BooleanVar(value=False)
         self.barrier = tk.BooleanVar(value=False)
+        self.foe_path = OUR_AGENT
+        self.players = {}
+        self.job = None
         self.gen = 0
-        self.agent = E.Agent()
         self.playing = False
-        self.thinking = False
 
-        size = CELL * 8 + 56
-        self.canvas = tk.Canvas(root, width=size, height=size, highlightthickness=0)
+        width = CELL * 8 + 56
+        self.canvas = tk.Canvas(root, width=width, height=width + 2 * STRIP,
+                                highlightthickness=0)
         self.canvas.pack(side="left")
         self.canvas.bind("<Button-1>", self.click)
-        side = self.side = tk.Frame(root, padx=14, pady=14)
+        side = self.side = tk.Frame(root, padx=12, pady=6)
         side.pack(side="left", fill="y")
 
         def label(**kw):
-            w = tk.Label(side, anchor="w", justify="left", wraplength=270, **kw)
-            w.pack(fill="x", pady=2)
+            w = tk.Label(side, anchor="w", justify="left", wraplength=280, **kw)
+            w.pack(fill="x")
             return w
 
-        label(text=TITLE, font=(FONT, 17, "bold"))
-        label(text="Boja agenta (primijeni se na novu partiju):")
-        for text, v in (("Bijeli (igra prvi)", 0), ("Crni", 1)):
-            tk.Radiobutton(side, text=text, variable=self.color, value=v,
-                           anchor="w").pack(fill="x")
-        tk.Button(side, text="Nova partija", command=self.new).pack(fill="x", pady=3)
+        def choice(title, var, options):
+            row = tk.Frame(side)
+            row.pack(fill="x")
+            tk.Label(row, text=title).pack(side="left")
+            for v, text in enumerate(options):
+                tk.Radiobutton(row, text=text, variable=var, value=v).pack(side="left")
+
+        label(text=TITLE, font=(FONT, 14, "bold"))
+        choice("Naš agent:", self.color, ("bijeli", "crni"))
+        choice("Protivnik:", self.mode, ("čovjek", "agent"))
+        self.file_button = tk.Button(side, command=self.pick,
+                                     text="Fajl protivnika: nas_agent.py")
+        self.file_button.pack(fill="x")
+        tk.Button(side, text="Nova partija", command=self.new).pack(fill="x", pady=2)
         tk.Button(side, text="Vrati moj zadnji unos", command=self.undo).pack(fill="x")
+        tk.Checkbutton(side, text="Pauza (agent protiv agenta)", variable=self.paused,
+                       command=self.resume).pack(fill="x")
         tk.Checkbutton(side, text="Postavljam barikadu (tipka B)", variable=self.barrier,
-                       indicatoron=False, pady=4, command=self.deselect).pack(fill="x", pady=6)
+                       indicatoron=False, pady=3, command=self.deselect).pack(fill="x")
         root.bind("b", self.toggle_barrier)
-        self.status = label(font=(FONT, 13, "bold"), height=2)
-        self.last_label = label(font=("Consolas", 15, "bold"), height=2)
-        self.clock = label(font=("Consolas", 14))
-        self.resources = label(font=("Consolas", 10))
-        label(text="Potezi i vrijeme agenta:")
+        self.status = label(font=(FONT, 12, "bold"), height=2)
+        self.last_label = label(font=("Consolas", 13, "bold"), height=2)
+        self.clock = label(font=("Consolas", 12))
+        self.resources = label(font=("Consolas", 9))
         self.log = tk.Listbox(side, height=5, font=("Consolas", 10))
         self.log.pack(fill="x")
-        self.info = label(font=("Consolas", 8))
         tk.OptionMenu(side, self.theme, *THEMES, command=lambda _: self.draw()).pack(fill="x")
         self.reset()
-        self.status.config(text="Izaberi boju agenta i klikni „Nova partija“.")
+        self.status.config(text="Izaberi postavke i klikni „Nova partija“.")
         self.draw()
 
     # ---- tok partije
-    def reset(self):
+    def pick(self):
+        path = filedialog.askopenfilename(initialdir=HERE, filetypes=[("Python", "*.py")])
+        if path:
+            self.foe_path = path
+            self.mode.set(1)
+            self.file_button.config(text="Fajl protivnika: " + os.path.basename(path))
+
+    def stop(self):
+        """Prekida sve sto je u toku."""
         self.gen += 1
-        self.agent.stop = True
+        if self.job:
+            self.root.after_cancel(self.job)
+            self.job = None
+        for p in self.players.values():
+            p.close()
+        self.players = {}
+
+    def quit(self):
+        self.stop()
+        self.root.destroy()
+
+    def reset(self):
+        self.stop()
         self.state = E.START
-        self.history = []                # (stanje prije poteza, potez, ko)
+        self.history = []                # (stanje prije poteza, potez)
         self.sel = None
-        self.thinking = False
         self.agent_color = self.color.get()
+        self.auto = self.mode.get() == 1
         self.barrier.set(False)
         self.log.delete(0, "end")
         self.clock.config(text="")
-        self.info.config(text="")
 
     def new(self):
-        self.agent.stop = True
-        self.agent = E.Agent()
         self.reset()
         self.playing = True
+        self.paused.set(False)
+        self.players[self.agent_color] = Player(OUR_AGENT)
+        if self.auto:
+            self.players[self.agent_color ^ 1] = Player(self.foe_path)
         self.next_turn()
 
     def undo(self):
-        """Vraca poslednji unijeti potez protivnika (i odgovor agenta)."""
+        """Vraca poslednji unijeti potez protivnika (samo kad unosi covjek)."""
         human = [i for i, h in enumerate(self.history) if h[0][7] != self.agent_color]
-        if not human:
+        if self.auto or not human:
             return
         i = human[-1]
-        self.agent.stop = True
-        self.agent = E.Agent()
-        self.gen += 1
+        self.stop()
+        self.players[self.agent_color] = Player(OUR_AGENT)
         self.state = self.history[i][0]
         del self.history[i:]
-        kept = sum(h[0][7] == self.agent_color for h in self.history)
-        self.log.delete(kept, "end")
-        self.playing, self.thinking, self.sel = True, False, None
+        self.log.delete(sum(h[0][7] == self.agent_color for h in self.history), "end")
+        self.playing, self.sel = True, None
         self.next_turn()
 
     def next_turn(self):
         won = E.winner(self.state)
         if won is not None:
-            self.playing = False
-            who = "Bijeli" if won == 0 else "Crni"
-            you = "agent" if won == self.agent_color else "protivnik"
-            self.status.config(text=f"KRAJ: pobijedio je {who} ({you}).")
-        elif self.state[7] == self.agent_color:
-            self.think()
-        else:
+            self.draw()
+            self.end(won)
+            return
+        if self.state[7] not in self.players:
             self.status.config(text="Unesi protivnikov potez.")
+            self.draw()
+            return
+        self.status.config(text="Agent razmišlja…")
         self.draw()
+        self.root.update_idletasks()     # tabla se iscrta odmah, pa tek onda agent
+        self.schedule(PAUSE_MS if self.auto and self.history else 1)
+
+    def schedule(self, ms):
+        if self.job:
+            self.root.after_cancel(self.job)
+        self.job = self.root.after(ms, self.think)
+
+    def resume(self):
+        if self.playing and self.auto and not self.paused.get():
+            self.schedule(1)
 
     def think(self):
-        self.thinking = True
+        self.job = None
+        if self.auto and self.paused.get():
+            self.status.config(text="Pauza.")
+            return
         self.status.config(text="Agent razmišlja…")
-        t0, gen, agent, state = time.perf_counter(), self.gen, self.agent, self.state
-        box = []
+        player = self.players[self.state[7]]
+        player.ask(self.state)
+        self.poll(player, time.perf_counter(), self.gen)
 
-        def work():
-            try:
-                box.append(agent.choose(state))
-            except Exception as err:          # nikad ne gubimo zbog pada
-                print("Greska u agentu:", repr(err))
-                box.append(E.legal_moves(state)[0])
-
-        threading.Thread(target=work, daemon=True).start()
-
-        def poll():
-            if gen != self.gen:
+    def poll(self, player, t0, gen):
+        if gen != self.gen:
+            return
+        spent = time.perf_counter() - t0
+        self.clock.config(text=f"Vrijeme: {spent:.2f} s")
+        try:
+            reply = player.replies.get_nowait()
+        except queue.Empty:
+            if self.auto and spent > LIMIT:
+                self.end(self.state[7] ^ 1, f"Prekoračeno vrijeme ({LIMIT:.0f} s).")
+            else:
+                self.job = self.root.after(20, self.poll, player, t0, gen)
+            return
+        self.job = None
+        moves = {E.name(m): m for m in E.legal_moves(self.state)}
+        answer = str(reply.get("potez", reply.get("greska"))).strip().lower()
+        m = moves.get(answer)
+        if m is None:
+            print("Greska agenta:", answer)
+            if self.auto:
+                self.end(self.state[7] ^ 1, "Nelegalan potez ili greška: " + answer[:80])
                 return
-            spent = time.perf_counter() - t0
-            self.clock.config(text=f"Vrijeme: {spent:.2f} s")
-            if not box:
-                self.root.after(20, poll)
-                return
-            self.thinking = False
-            self.play(box[0])
-            self.root.update_idletasks()
-            spent = time.perf_counter() - t0
-            self.clock.config(text=f"Vrijeme: {spent:.2f} s")
-            n = self.log.size() + 1
-            self.log.insert("end", f"{n:>3}. {E.name(box[0]):<14}{spent:.2f} s")
-            self.log.see("end")
-            self.info.config(text=agent.info)
+            m = next(iter(moves.values()))        # protiv covjeka ne gubimo zbog pada
+            player.close()
+            self.players[self.state[7]] = Player(OUR_AGENT)
+        who = "CB"[self.state[7] ^ 1] if self.auto else " "
+        self.log.insert("end", f"{who} {E.name(m):<14}{spent:.2f} s")
+        self.log.see("end")
+        self.play(m)
 
-        self.root.after(20, poll)
+    def end(self, won, reason=""):
+        self.playing = False
+        color = "Bijeli" if won == 0 else "Crni"
+        who = "naš agent" if won == self.agent_color else "protivnik"
+        text = f"Pobijedio je {color} ({who}). {reason}".strip()
+        self.status.config(text="KRAJ: " + text)
+        self.stop()
+        gen = self.gen
+
+        def popup():
+            if gen == self.gen:
+                messagebox.showinfo("Kraj partije", text, parent=self.root)
+
+        self.root.after(100, popup)
 
     def play(self, m):
         self.history.append((self.state, m))
@@ -173,7 +280,7 @@ class App:
         self.deselect()
 
     def square(self, x, y):
-        col, row = (x - 28) // CELL, (y - 28) // CELL
+        col, row = (x - 28) // CELL, (y - 28 - STRIP) // CELL
         if not (0 <= col < 8 and 0 <= row < 8):
             return None
         if self.agent_color == 0:             # protivnik (crni) je dolje
@@ -182,7 +289,7 @@ class App:
 
     def click(self, ev):
         q = self.square(ev.x, ev.y)
-        if q is None or not self.playing or self.thinking:
+        if q is None or not self.playing or self.state[7] in self.players:
             return
         legal = E.legal_moves(self.state)
         own = self.state[self.state[7]]
@@ -223,7 +330,7 @@ class App:
         for q in range(64):
             r, col = divmod(q, 8)
             vc, vr = (7 - col, r) if self.agent_color == 0 else (col, 7 - r)
-            x, y = 28 + vc * CELL, 28 + vr * CELL
+            x, y = 28 + vc * CELL, 28 + STRIP + vr * CELL
             c.create_rectangle(x, y, x + CELL, y + CELL, width=0,
                                fill=t["light"] if (r + col) % 2 else t["dark"])
             if q in marked:
@@ -249,23 +356,33 @@ class App:
                                    outline=t["legal"], width=4)
             if q in targets:
                 back = targets[q]
-                c.create_oval(x + 24, y + 24, x + CELL - 24, y + CELL - 24, width=4,
+                c.create_oval(x + 22, y + 22, x + CELL - 22, y + CELL - 22, width=4,
                               outline=t["back" if back else "legal"],
                               dash=(4, 3) if back else ())
         for i in range(8):
             flip = self.agent_color == 0
-            c.create_text(28 + i * CELL + CELL / 2, 28 + 8 * CELL + 14, fill=t["text"],
+            c.create_text(28 + i * CELL + CELL / 2, 28 + STRIP + 8 * CELL + 12, fill=t["text"],
                           text="abcdefgh"[7 - i if flip else i])
-            c.create_text(14, 28 + i * CELL + CELL / 2, fill=t["text"],
+            c.create_text(14, 28 + STRIP + i * CELL + CELL / 2, fill=t["text"],
                           text=str(i + 1 if flip else 8 - i))
+        # pojedeni pjesaci: gore ono sto je pojeo gornji igrac, dolje donji
+        bottom = self.agent_color ^ 1            # nas agent je uvijek gore
+        for color, y in ((bottom ^ 1, 22), (bottom, 28 + STRIP + 8 * CELL + 42)):
+            eaten = 16 - E.popcount(self.state[color ^ 1])
+            c.create_text(28, y, anchor="w", fill=t["text"], font=(FONT, 11, "bold"),
+                          text=f"{('Bijeli', 'Crni')[color]} pojeo: {eaten}")
+            fill, edge = (t["black"], t["white"]) if color == 0 else (t["white"], t["black"])
+            for i in range(eaten):
+                x = 170 + i * 22
+                c.create_oval(x, y - 9, x + 18, y + 9, fill=fill, outline=edge)
         rows = []
         for i, who in enumerate(("Bijeli", "Crni  ")):
-            tag = "agent" if i == self.agent_color else "protivnik"
+            tag = "naš" if i == self.agent_color else "protivnik"
             rows.append(f"{who} ({tag}): povlačenje {self.state[3 + i]}, "
                         f"barikade {self.state[5 + i]}")
         self.resources.config(text="\n".join(rows))
         if last is not None:
-            mover = "Agent" if self.history[-1][0][7] == self.agent_color else "Protivnik"
+            mover = "Naš agent" if self.history[-1][0][7] == self.agent_color else "Protivnik"
             self.last_label.config(text=f"{mover}:\n{E.name(last)}")
         else:
             self.last_label.config(text="")
@@ -283,7 +400,6 @@ class App:
 
 
 if __name__ == "__main__":
-    gc.disable()             # bez pauza sakupljaca smeca usred pretrage
     window = tk.Tk()
     App(window)
     window.mainloop()
