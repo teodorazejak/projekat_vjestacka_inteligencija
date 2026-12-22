@@ -1,18 +1,26 @@
 """Trening i kontrolni mecevi. Koristi samo standardnu biblioteku."""
 import argparse, json, random, time
-from multiprocessing import Pool
+from concurrent.futures import ProcessPoolExecutor, wait, FIRST_COMPLETED
+from contextlib import nullcontext
+import prethodni
 from pathlib import Path
 import engine as E
 import engine_v2 as V
 
-def game(job):
+def game(job, progress=False):
+    report=time.perf_counter()+3
     seed, color, weights, opponent, seconds, depth = job
     rng = random.Random(seed)
     st = E.START
     for _ in range(4 + seed % 5):
         st = E.apply(st, rng.choice(E.legal_moves(st)))
     a = V.Agent(seconds, weights=weights, max_depth=depth)
-    b = E.Agent(seconds, seed=seed) if opponent is None else V.Agent(seconds, weights=opponent, max_depth=depth)
+    if opponent == 'previous':
+        b = prethodni.Agent(seconds, max_depth=depth)
+    elif opponent is None:
+        b = E.Agent(seconds, seed=seed)
+    else:
+        b = V.Agent(seconds, weights=opponent, max_depth=depth)
     players = (b,a) if color else (a,b)
     peak = 0
     for turn in range(256):
@@ -26,16 +34,39 @@ def game(job):
         if elapsed >= 4 or m not in E.legal_moves(st):
             raise RuntimeError((seed,color,turn,elapsed,m))
         st = E.apply(st,m)
+        if progress and time.perf_counter() >= report:
+            print(f'  Igra se potez {turn+1}...',flush=True)
+            report=time.perf_counter()+3
     raise RuntimeError('Provjeri kraj igre')
 
 def match(pool, start, pairs, a, b, seconds, depth):
     jobs = [(i,c,a,b,seconds,depth) for i in range(start,start+pairs) for c in (0,1)]
-    results = pool.map(game,jobs,1)
+    results = []
+    started = time.perf_counter()
+    def record(result):
+        results.append(result)
+        n=len(results)
+        elapsed=time.perf_counter()-started
+        left=elapsed*(len(jobs)-n)/n
+        print(f'Zavrseno {n}/{len(jobs)} | pobjede {sum(x[0] for x in results)} | '
+              f'jos oko {left:.0f} s u ovoj seriji',flush=True)
+    if pool is None:
+        for i,job in enumerate(jobs,1):
+            print(f'Partija {i}/{len(jobs)}',flush=True)
+            record(game(job, True))
+    else:
+        pending={pool.submit(game,j) for j in jobs}
+        while pending:
+            done,pending=wait(pending,timeout=4,return_when=FIRST_COMPLETED)
+            if not done:
+                print(f'Partije u toku, zavrseno {len(results)}/{len(jobs)}',flush=True)
+            for f in done:
+                record(f.result())
     wins = sum(x[0] for x in results)
     print(f'{start}: {wins}/{2*pairs}, poteza {sum(x[1] for x in results)}, maksimum {max(x[2] for x in results):.4f} s',flush=True)
     return wins
 
-if __name__ == '__main__':
+def main():
     p=argparse.ArgumentParser()
     p.add_argument('--pairs',type=int,default=6)
     p.add_argument('--seconds',type=float,default=.05)
@@ -45,8 +76,11 @@ if __name__ == '__main__':
     p.add_argument('--start',type=int,default=10000)
     p.add_argument('--compare',action='store_true',help='kandidat protiv osnovne verzije')
     p.add_argument('--seed',type=int,default=17)
+    p.add_argument('--previous',action='store_true',help='protiv Unapredjenja 1')
     args=p.parse_args()
-    if not 0 < args.seconds <= 2.5 or args.pairs < 1 or args.train < 0 or args.workers < 1:
+    if args.previous and (args.train or args.compare or args.seconds>2.5):
+        p.error('Koristi --previous samostalno, do 2.5 s radi istog vremena.')
+    if not 0 < args.seconds <= V.MOVE_SECONDS or args.pairs < 1 or args.train < 0 or args.workers < 1:
         p.error('Provjeri vrijeme i broj parova')
     if args.compare and args.train:
         p.error('Odvoji trening od testa')
@@ -60,7 +94,7 @@ if __name__ == '__main__':
         with open(args.weights) as f:
             best=json.load(f)
     rng=random.Random(args.seed)
-    with Pool(args.workers) as pool:
+    with (nullcontext() if args.workers==1 else ProcessPoolExecutor(args.workers)) as pool:
         if args.train:
             for i in range(args.train):
                 trial=best.copy()
@@ -76,8 +110,20 @@ if __name__ == '__main__':
                 tmp.write_text(json.dumps(best,indent=2))
                 tmp.replace(dest)
             print('Sacuvano u kandidat.json. Prazne zagrade {} znace da su ostale pocetne tezine.')
+            if not best:
+                print('Nema promjena. Preskacem igru dvije iste verzije.')
+                return
             print('Kontrola protiv V2 bez treninga',best,flush=True)
             match(pool,500000,args.pairs*2,best,{},args.seconds,14)
         else:
+            if args.previous:
+                match(pool,args.start,args.pairs,best,'previous',args.seconds,14)
+                return
             print('Kandidat protiv osnovne verzije' if args.compare else 'Poredjenje sa originalom')
             match(pool,args.start,args.pairs,best,{} if args.compare else None,args.seconds,14)
+
+if __name__ == '__main__':
+    try:
+        main()
+    except KeyboardInterrupt:
+        print('Prekinuto. Zavrseni krugovi treninga ostaju sacuvani.')

@@ -13,6 +13,7 @@ ZONE = RANK[2] | RANK[3] | RANK[4] | RANK[5]
 GOAL = (RANK[7], RANK[0])
 BAR = 4096                     # potez >= BAR znaci barikada na polju potez-BAR
 WIN = 10 ** 7
+MOVE_SECONDS = 3.5
 
 popcount = getattr(int, "bit_count", lambda x: bin(x).count("1"))
 
@@ -139,6 +140,8 @@ def evaluate(st, w):
     """Procjena iz ugla igraca koji je na potezu."""
     W, B, X, rw, rb, bw, bb, s = st
     score = [0.0, 0.0]
+    empty = FULL & ~(W | B | X)
+    endgame = popcount(W | B) <= 12
     targets = attacks(W, 0), attacks(B, 1)
     for c, me, opp, ret, barr in ((0, W, B, rw, bw), (1, B, W, rb, bb)):
         v = w["pawn"] * popcount(me)
@@ -148,6 +151,12 @@ def evaluate(st, w):
         mine = targets[c]
         theirs = targets[c ^ 1]
         v += w["defended"] * popcount(me & mine)
+        # Razlicita dostupna polja naprijed, bez povlacenja i zidova.
+        straight = (me >> 8 if c else me << 8) & empty
+        reachable = straight | (mine & (empty | opp))
+        v += 2 * popcount(reachable)
+        if endgame:
+            v += 18 * popcount(me & (RANK[2] if c else RANK[5]))
         loose = popcount(me & theirs & ~mine)
         v -= w["hanging"] * loose * (0.4 if c == s else 1.0)
         far = me & (0xFFFFFFFF << 32 if c == 0 else 0xFFFFFFFF)
@@ -171,8 +180,8 @@ class Timeout(Exception):
 
 
 class Agent:
-    def __init__(self, time_limit=2.5, weights=None, style=0, seed=42, max_depth=14):
-        self.time_limit = max(0, min(time_limit, 2.5))
+    def __init__(self, time_limit=MOVE_SECONDS, weights=None, style=0, seed=42, max_depth=14):
+        self.time_limit = max(0, min(time_limit, MOVE_SECONDS))
         self.max_depth = max(1, min(max_depth, 49))
         self.tt_limit = 100_000
         rng = random.Random(seed)
@@ -251,6 +260,25 @@ class Agent:
         return None
 
     @staticmethod
+    def breakthrough(st):
+        """Poslije provjere direktne pobjede. Nezaustavljiv izlazak na pretposljednji red."""
+        s = st[7]
+        me, opp = st[s], st[s ^ 1]
+        front = me & RANK[2 if s else 5]
+        if not front or opp & RANK[6 if s else 1]:
+            return None
+        # Protivnik ne smije moci uzeti pjesaka. Zidovi su van ovog reda.
+        safe = RANK[1 if s else 6] & ~(me | st[2] | attacks(opp, s ^ 1))
+        targets = (attacks(front, s) | ((front >> 8 if s else front << 8) & ~opp)) & safe
+        if not targets:
+            return None
+        t = targets & -targets
+        sources = attacks(t, s ^ 1) & front
+        if not sources:
+            sources = t << 8 if s else t >> 8
+        return ((sources.bit_length()-1) << 6) | (t.bit_length()-1)
+
+    @staticmethod
     def has_move(st):
         s = st[7]
         me = st[s]
@@ -276,6 +304,8 @@ class Agent:
         if not self.has_move(st):
             return -WIN + ply
         if not threat:
+            if self.breakthrough(st) is not None:
+                return WIN - ply - 3
             return evaluate(st, self.w)
         if threat & (threat - 1):
             return -WIN + ply + 2
@@ -299,6 +329,8 @@ class Agent:
         if self.winning_move(st) is not None:
             return WIN - ply - 1
 
+        if self.breakthrough(st) is not None:
+            return WIN - ply - 3
         entry = self.tt.get(st)
         best_move = None
         if entry:
@@ -368,7 +400,7 @@ class Agent:
     def choose(self, st):
         """Sacuvaj rezultat tek kada se zavrsi cijela iteracija."""
         start = time.perf_counter()
-        self.deadline = start + min(self.time_limit, 2.5)
+        self.deadline = start + min(self.time_limit, MOVE_SECONDS)
         self.nodes, self.stop = 0, False
         self.done, self.attempt, self.score = 0, 0, None
         self.killers = [[None, None] for _ in range(70)]
@@ -383,11 +415,18 @@ class Agent:
         if win is not None or len(root) == 1:
             self.info = "pobjednicki potez" if win is not None else "jedini potez"
             return win if win is not None else root[0]
+        forced = self.breakthrough(st)
+        if forced is not None:
+            self.info = "siguran proboj"
+            return forced
         s = st[7]
         threat = st[s ^ 1] & RANK[1 if s == 0 else 6]
         if threat:
             saves = [m for m in root if m < BAR and 1 << (m & 63) == threat]
             if saves:
+                if len(saves) == 1:
+                    self.info = "jedina odbrana"
+                    return saves[0]
                 root = saves
         self.ordered(st, root, None, 0)
         best = root[0]

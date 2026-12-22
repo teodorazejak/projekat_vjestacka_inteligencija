@@ -1,0 +1,33 @@
+engine_v2 3.5 start g2-f3 3.5001 dubina 7, pokusana 8, 312,525 cvorova, ocjena 3 38054
+engine_v2 3.5 mid h3-h4 3.5001 dubina 8, pokusana 9, 290,432 cvorova, ocjena -40 52135
+engine_v2 3.5 end a5-a4 0.0037 dubina 4, pokusana 4, 468 cvorova, ocjena 9999993 86
+engine_v2 3.8 start g2-f3 3.8 dubina 7, pokusana 8, 303,350 cvorova, ocjena 3 36719
+engine_v2 3.8 mid h3-h4 3.8002 dubina 8, pokusana 9, 330,145 cvorova, ocjena -40 58021
+engine_v2 3.8 end a5-a4 0.0054 dubina 4, pokusana 4, 468 cvorova, ocjena 9999993 86
+1 1 3.5425 s {'potez': 'g2-f3', 'depth': ' d=7/8'}
+1 2 3.5028 s {'potez': 'b7-c6', 'depth': ' d=7/8'}
+1 3 3.5013 s {'potez': 'b2-c3', 'depth': ' d=7/8'}
+2 1 3.5286 s {'potez': 'g2-f3', 'depth': ' d=7/8'}
+2 2 3.5346 s {'potez': 'b7-c6', 'depth': ' d=7/8'}
+2 3 3.5015 s {'potez': 'b2-c3', 'depth': ' d=7/8'}
+3 1 3.5424 s {'potez': 'g2-f3', 'depth': ' d=7/8'}
+3 2 3.5007 s {'potez': 'b7-c6', 'depth': ' d=7/8'}
+3 3 3.5003 s {'potez': 'b2-c3', 'depth': ' d=7/8'}
+Maksimum 3.5425 s
+Zavrseno 1/16 | pobjede 1 | jos oko 24 s u ovoj seriji
+Zavrseno 2/16 | pobjede 2 | jos oko 15 s u ovoj seriji
+Zavrseno 3/16 | pobjede 3 | jos oko 11 s u ovoj seriji
+Zavrseno 4/16 | pobjede 4 | jos oko 12 s u ovoj seriji
+Zavrseno 5/16 | pobjede 4 | jos oko 9 s u ovoj seriji
+Zavrseno 6/16 | pobjede 5 | jos oko 7 s u ovoj seriji
+Zavrseno 7/16 | pobjede 6 | jos oko 8 s u ovoj seriji
+Zavrseno 8/16 | pobjede 6 | jos oko 6 s u ovoj seriji
+Zavrseno 9/16 | pobjede 7 | jos oko 5 s u ovoj seriji
+Zavrseno 10/16 | pobjede 8 | jos oko 5 s u ovoj seriji
+Zavrseno 11/16 | pobjede 9 | jos oko 4 s u ovoj seriji
+Zavrseno 12/16 | pobjede 9 | jos oko 3 s u ovoj seriji
+Zavrseno 13/16 | pobjede 10 | jos oko 2 s u ovoj seriji
+Zavrseno 14/16 | pobjede 11 | jos oko 2 s u ovoj seriji
+Zavrseno 15/16 | pobjede 11 | jos oko 1 s u ovoj seriji
+Zavrseno 16/16 | pobjede 12 | jos oko 0 s u ovoj seriji
+10000: 12/16, poteza 988, maksimum 0.0539 s

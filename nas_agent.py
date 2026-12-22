@@ -12,7 +12,7 @@ import gc
 import engine_v2 as E
 
 gc.disable()
-agent = E.Agent(time_limit=2.5, max_depth=14)
+agent = E.Agent()
 
 
 def potez(tabla, boja, povlacenja, barikade):
