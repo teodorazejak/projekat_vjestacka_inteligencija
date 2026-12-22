@@ -1,0 +1,52 @@
+Kandidat protiv osnovne verzije
+Partije u toku, zavrseno 0/30
+Partije u toku, zavrseno 0/30
+Partije u toku, zavrseno 0/30
+Partije u toku, zavrseno 0/30
+Partije u toku, zavrseno 0/30
+Zavrseno 1/30 | pobjede 1 | jos oko 585 s u ovoj seriji
+Zavrseno 2/30 | pobjede 2 | jos oko 291 s u ovoj seriji
+Zavrseno 3/30 | pobjede 3 | jos oko 191 s u ovoj seriji
+Zavrseno 4/30 | pobjede 3 | jos oko 151 s u ovoj seriji
+Zavrseno 5/30 | pobjede 3 | jos oko 124 s u ovoj seriji
+Zavrseno 6/30 | pobjede 3 | jos oko 101 s u ovoj seriji
+Partije u toku, zavrseno 6/30
+Partije u toku, zavrseno 6/30
+Partije u toku, zavrseno 6/30
+Zavrseno 7/30 | pobjede 4 | jos oko 124 s u ovoj seriji
+Zavrseno 8/30 | pobjede 4 | jos oko 114 s u ovoj seriji
+Zavrseno 9/30 | pobjede 5 | jos oko 102 s u ovoj seriji
+Zavrseno 10/30 | pobjede 5 | jos oko 91 s u ovoj seriji
+Zavrseno 11/30 | pobjede 5 | jos oko 82 s u ovoj seriji
+Zavrseno 12/30 | pobjede 6 | jos oko 72 s u ovoj seriji
+Partije u toku, zavrseno 12/30
+Partije u toku, zavrseno 12/30
+Zavrseno 13/30 | pobjede 7 | jos oko 77 s u ovoj seriji
+Partije u toku, zavrseno 13/30
+Partije u toku, zavrseno 13/30
+Zavrseno 14/30 | pobjede 8 | jos oko 77 s u ovoj seriji
+Zavrseno 15/30 | pobjede 9 | jos oko 68 s u ovoj seriji
+Zavrseno 16/30 | pobjede 9 | jos oko 59 s u ovoj seriji
+Zavrseno 17/30 | pobjede 9 | jos oko 53 s u ovoj seriji
+Partije u toku, zavrseno 17/30
+Zavrseno 18/30 | pobjede 9 | jos oko 51 s u ovoj seriji
+Zavrseno 19/30 | pobjede 9 | jos oko 45 s u ovoj seriji
+Partije u toku, zavrseno 19/30
+Partije u toku, zavrseno 19/30
+Zavrseno 20/30 | pobjede 10 | jos oko 44 s u ovoj seriji
+Zavrseno 21/30 | pobjede 10 | jos oko 39 s u ovoj seriji
+Zavrseno 22/30 | pobjede 11 | jos oko 34 s u ovoj seriji
+Zavrseno 23/30 | pobjede 11 | jos oko 29 s u ovoj seriji
+Zavrseno 24/30 | pobjede 12 | jos oko 24 s u ovoj seriji
+Partije u toku, zavrseno 24/30
+Zavrseno 25/30 | pobjede 13 | jos oko 20 s u ovoj seriji
+Partije u toku, zavrseno 25/30
+Partije u toku, zavrseno 25/30
+Zavrseno 26/30 | pobjede 13 | jos oko 17 s u ovoj seriji
+Partije u toku, zavrseno 26/30
+Zavrseno 27/30 | pobjede 14 | jos oko 13 s u ovoj seriji
+Zavrseno 28/30 | pobjede 15 | jos oko 8 s u ovoj seriji
+Zavrseno 29/30 | pobjede 15 | jos oko 4 s u ovoj seriji
+Zavrseno 30/30 | pobjede 15 | jos oko 0 s u ovoj seriji
+80000: 15/30, poteza 2246, maksimum 0.4110 s
+Bijeli 10/15, crni 5/15, ukupno 119.1 s

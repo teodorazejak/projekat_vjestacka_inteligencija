@@ -1,0 +1,121 @@
+Seed 122 pocetak 69453525 procesa 2
+Aktivne tezine {}
+Kandidat 1 od 1 {'hanging': 19.6, 'finish': 29.7, 'barricade': 11.2}
+Partije u toku, zavrseno 0/10
+Partije u toku, zavrseno 0/10
+Zavrseno 1/10 | pobjede 1 | jos oko 78 s u ovoj seriji
+Zavrseno 2/10 | pobjede 2 | jos oko 38 s u ovoj seriji
+Partije u toku, zavrseno 2/10
+Partije u toku, zavrseno 2/10
+Zavrseno 3/10 | pobjede 3 | jos oko 41 s u ovoj seriji
+Zavrseno 4/10 | pobjede 3 | jos oko 29 s u ovoj seriji
+Partije u toku, zavrseno 4/10
+Zavrseno 5/10 | pobjede 4 | jos oko 25 s u ovoj seriji
+Zavrseno 6/10 | pobjede 5 | jos oko 19 s u ovoj seriji
+Zavrseno 7/10 | pobjede 5 | jos oko 14 s u ovoj seriji
+Partije u toku, zavrseno 7/10
+Zavrseno 8/10 | pobjede 6 | jos oko 9 s u ovoj seriji
+Partije u toku, zavrseno 8/10
+Zavrseno 9/10 | pobjede 7 | jos oko 5 s u ovoj seriji
+Partije u toku, zavrseno 9/10
+Zavrseno 10/10 | pobjede 8 | jos oko 0 s u ovoj seriji
+69453525: 8/10, poteza 689, maksimum 0.4479 s
+Proslo 0.8 min, okvirno jos 5.6 min sa kontrolom.
+Nezavisna provjera protiv aktivne verzije, 30 partija.
+Partije u toku, zavrseno 0/30
+Partije u toku, zavrseno 0/30
+Partije u toku, zavrseno 0/30
+Zavrseno 1/30 | pobjede 1 | jos oko 400 s u ovoj seriji
+Partije u toku, zavrseno 1/30
+Zavrseno 2/30 | pobjede 2 | jos oko 285 s u ovoj seriji
+Partije u toku, zavrseno 2/30
+Partije u toku, zavrseno 2/30
+Partije u toku, zavrseno 2/30
+Zavrseno 3/30 | pobjede 3 | jos oko 314 s u ovoj seriji
+Partije u toku, zavrseno 3/30
+Zavrseno 4/30 | pobjede 4 | jos oko 272 s u ovoj seriji
+Partije u toku, zavrseno 4/30
+Partije u toku, zavrseno 4/30
+Partije u toku, zavrseno 4/30
+Partije u toku, zavrseno 4/30
+Zavrseno 5/30 | pobjede 5 | jos oko 294 s u ovoj seriji
+Partije u toku, zavrseno 5/30
+Zavrseno 6/30 | pobjede 5 | jos oko 260 s u ovoj seriji
+Partije u toku, zavrseno 6/30
+Partije u toku, zavrseno 6/30
+Partije u toku, zavrseno 6/30
+Partije u toku, zavrseno 6/30
+Zavrseno 7/30 | pobjede 5 | jos oko 269 s u ovoj seriji
+Partije u toku, zavrseno 7/30
+Zavrseno 8/30 | pobjede 6 | jos oko 243 s u ovoj seriji
+Partije u toku, zavrseno 8/30
+Partije u toku, zavrseno 8/30
+Partije u toku, zavrseno 8/30
+Zavrseno 9/30 | pobjede 7 | jos oko 239 s u ovoj seriji
+Zavrseno 10/30 | pobjede 7 | jos oko 213 s u ovoj seriji
+Partije u toku, zavrseno 10/30
+Partije u toku, zavrseno 10/30
+Partije u toku, zavrseno 10/30
+Partije u toku, zavrseno 10/30
+Zavrseno 11/30 | pobjede 8 | jos oko 217 s u ovoj seriji
+Zavrseno 12/30 | pobjede 8 | jos oko 193 s u ovoj seriji
+Partije u toku, zavrseno 12/30
+Partije u toku, zavrseno 12/30
+Partije u toku, zavrseno 12/30
+Partije u toku, zavrseno 12/30
+Zavrseno 13/30 | pobjede 9 | jos oko 191 s u ovoj seriji
+Zavrseno 14/30 | pobjede 9 | jos oko 168 s u ovoj seriji
+Partije u toku, zavrseno 14/30
+Partije u toku, zavrseno 14/30
+Partije u toku, zavrseno 14/30
+Partije u toku, zavrseno 14/30
+Zavrseno 15/30 | pobjede 9 | jos oko 166 s u ovoj seriji
+Zavrseno 16/30 | pobjede 9 | jos oko 147 s u ovoj seriji
+Partije u toku, zavrseno 16/30
+Partije u toku, zavrseno 16/30
+Partije u toku, zavrseno 16/30
+Partije u toku, zavrseno 16/30
+Partije u toku, zavrseno 16/30
+Zavrseno 17/30 | pobjede 9 | jos oko 144 s u ovoj seriji
+Partije u toku, zavrseno 17/30
+Zavrseno 18/30 | pobjede 9 | jos oko 129 s u ovoj seriji
+Partije u toku, zavrseno 18/30
+Partije u toku, zavrseno 18/30
+Zavrseno 19/30 | pobjede 9 | jos oko 118 s u ovoj seriji
+Partije u toku, zavrseno 19/30
+Partije u toku, zavrseno 19/30
+Zavrseno 20/30 | pobjede 9 | jos oko 106 s u ovoj seriji
+Partije u toku, zavrseno 20/30
+Partije u toku, zavrseno 20/30
+Partije u toku, zavrseno 20/30
+Zavrseno 21/30 | pobjede 10 | jos oko 97 s u ovoj seriji
+Partije u toku, zavrseno 21/30
+Zavrseno 22/30 | pobjede 11 | jos oko 84 s u ovoj seriji
+Partije u toku, zavrseno 22/30
+Partije u toku, zavrseno 22/30
+Partije u toku, zavrseno 22/30
+Zavrseno 23/30 | pobjede 12 | jos oko 75 s u ovoj seriji
+Partije u toku, zavrseno 23/30
+Zavrseno 24/30 | pobjede 12 | jos oko 63 s u ovoj seriji
+Partije u toku, zavrseno 24/30
+Partije u toku, zavrseno 24/30
+Partije u toku, zavrseno 24/30
+Zavrseno 25/30 | pobjede 13 | jos oko 53 s u ovoj seriji
+Partije u toku, zavrseno 25/30
+Zavrseno 26/30 | pobjede 14 | jos oko 42 s u ovoj seriji
+Partije u toku, zavrseno 26/30
+Partije u toku, zavrseno 26/30
+Partije u toku, zavrseno 26/30
+Partije u toku, zavrseno 26/30
+Zavrseno 27/30 | pobjede 15 | jos oko 32 s u ovoj seriji
+Zavrseno 28/30 | pobjede 15 | jos oko 21 s u ovoj seriji
+Partije u toku, zavrseno 28/30
+Partije u toku, zavrseno 28/30
+Partije u toku, zavrseno 28/30
+Partije u toku, zavrseno 28/30
+Partije u toku, zavrseno 28/30
+Zavrseno 29/30 | pobjede 16 | jos oko 11 s u ovoj seriji
+Zavrseno 30/30 | pobjede 16 | jos oko 0 s u ovoj seriji
+69453530: 16/30, poteza 2093, maksimum 0.4244 s
+Manje od 19/30. Aktivne tezine ostaju iste.
+Trajanje 6.0 min.

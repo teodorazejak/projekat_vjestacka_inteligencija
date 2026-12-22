@@ -1,0 +1,22 @@
+Snimak pobjede d4-d3 dubina 4, pokusana 4, 1,576 cvorova, ocjena 9999991
+Odbrana, rizik, barikade i zavrsnice OK
+Snimanje, ponistavanje i ponavljanje partije OK
+Seed 20 pocetak 98012560 procesa 1
+Aktivne tezine {}
+Kandidat 1 od 1 {'wall_pressure': 8.4, 'defended': 9.45, 'barricade': 11.2}
+Proslo 0.0 min, okvirno jos 0.0 min sa kontrolom.
+Nezavisna provjera protiv aktivne verzije, 30 partija.
+Nije dostignuto 19/30 ukupno i najmanje 8/15 u svakoj boji. Aktivne tezine ostaju iste.
+Seed 20 pocetak 98012560 procesa 1
+Aktivne tezine {}
+Kandidat 1 od 1 {'wall_pressure': 8.4, 'defended': 9.45, 'barricade': 11.2}
+Proslo 0.0 min, okvirno jos 0.0 min sa kontrolom.
+Nezavisna provjera protiv aktivne verzije, 30 partija.
+Nije dostignuto 19/30 ukupno i najmanje 8/15 u svakoj boji. Aktivne tezine ostaju iste.
+Seed 20 pocetak 98012560 procesa 1
+Aktivne tezine {}
+Kandidat 1 od 1 {'wall_pressure': 8.4, 'defended': 9.45, 'barricade': 11.2}
+Proslo 0.0 min, okvirno jos 0.0 min sa kontrolom.
+Nezavisna provjera protiv aktivne verzije, 30 partija.
+Aktiviran kandidat. Pokreni novu partiju.
+Prag aktivacije OK

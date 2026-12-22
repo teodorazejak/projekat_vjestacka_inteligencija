@@ -18,6 +18,12 @@ for line in sys.stdin:
         reply = {"potez": module.potez(d["tabla"], d["boja"], d["povlacenja"], d["barikade"])}
         obj = getattr(module, "agent", None)
         if hasattr(obj, "done"):
+            for key in ("done", "attempt", "score", "nodes", "info"):
+                value = getattr(obj, key, None)
+                if isinstance(value, (int, float, str)):
+                    reply[key] = value
+            if hasattr(module, "params") and isinstance(module.params, dict):
+                reply["weights"] = module.params
             reply["depth"] = f" d={obj.done}/{obj.attempt}" if obj.attempt else " brzo"
     except Exception as err:
         reply = {"greska": repr(err)}

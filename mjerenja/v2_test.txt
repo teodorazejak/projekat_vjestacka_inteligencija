@@ -1,0 +1,25 @@
+Zavrseno 1/24 | pobjede 1 | jos oko 55 s u ovoj seriji
+Zavrseno 2/24 | pobjede 2 | jos oko 31 s u ovoj seriji
+Zavrseno 3/24 | pobjede 3 | jos oko 20 s u ovoj seriji
+Zavrseno 4/24 | pobjede 4 | jos oko 18 s u ovoj seriji
+Zavrseno 5/24 | pobjede 4 | jos oko 13 s u ovoj seriji
+Zavrseno 6/24 | pobjede 4 | jos oko 11 s u ovoj seriji
+Zavrseno 7/24 | pobjede 5 | jos oko 13 s u ovoj seriji
+Zavrseno 8/24 | pobjede 6 | jos oko 11 s u ovoj seriji
+Zavrseno 9/24 | pobjede 7 | jos oko 10 s u ovoj seriji
+Zavrseno 10/24 | pobjede 8 | jos oko 10 s u ovoj seriji
+Zavrseno 11/24 | pobjede 9 | jos oko 8 s u ovoj seriji
+Zavrseno 12/24 | pobjede 10 | jos oko 7 s u ovoj seriji
+Zavrseno 13/24 | pobjede 11 | jos oko 7 s u ovoj seriji
+Zavrseno 14/24 | pobjede 12 | jos oko 7 s u ovoj seriji
+Zavrseno 15/24 | pobjede 13 | jos oko 6 s u ovoj seriji
+Zavrseno 16/24 | pobjede 14 | jos oko 5 s u ovoj seriji
+Zavrseno 17/24 | pobjede 15 | jos oko 4 s u ovoj seriji
+Zavrseno 18/24 | pobjede 16 | jos oko 3 s u ovoj seriji
+Zavrseno 19/24 | pobjede 17 | jos oko 3 s u ovoj seriji
+Zavrseno 20/24 | pobjede 18 | jos oko 2 s u ovoj seriji
+Zavrseno 21/24 | pobjede 19 | jos oko 2 s u ovoj seriji
+Zavrseno 22/24 | pobjede 20 | jos oko 1 s u ovoj seriji
+Zavrseno 23/24 | pobjede 20 | jos oko 1 s u ovoj seriji
+Zavrseno 24/24 | pobjede 20 | jos oko 0 s u ovoj seriji
+70000: 20/24, poteza 1618, maksimum 0.0698 s

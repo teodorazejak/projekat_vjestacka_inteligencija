@@ -1,6 +1,8 @@
 """GUI (samo tkinter). Pokretanje:  python gui.py"""
 import json
 import os
+from pathlib import Path
+from datetime import datetime
 import queue
 import subprocess
 import sys
@@ -12,7 +14,7 @@ from tkinter import filedialog, messagebox
 import engine as E
 
 # IZGLED: ovdje mijenjas boje, velicinu i naslov.
-TITLE = "Suhozid: Breakthrough"
+TITLE = "Suhozid: Breakthrough V3"
 CELL = 64
 STRIP = 34               # traka za pojedene pjesake iznad i ispod table
 PAUSE_MS = 500           # pauza izmedju poteza kad igraju dva agenta
@@ -152,6 +154,8 @@ class App:
 
     def reset(self):
         self.stop()
+        self.record_path = Path(HERE) / "partije" / (datetime.now().strftime("%Y%m%d_%H%M%S_%f") + ".json")
+        self.records = []
         self.state = E.START
         self.history = []                # (stanje prije poteza, potez)
         self.sel = None
@@ -163,6 +167,7 @@ class App:
 
     def new(self):
         self.reset()
+        self.opponent = os.path.basename(self.foe_path) if self.auto else "covjek"
         self.playing = True
         self.paused.set(False)
         self.players[self.agent_color] = Player(OUR_AGENT)
@@ -180,6 +185,8 @@ class App:
         self.players[self.agent_color] = Player(OUR_AGENT)
         self.state = self.history[i][0]
         del self.history[i:]
+        del self.records[i:]
+        self.save_record()
         self.log.delete(sum(h[0][7] == self.agent_color for h in self.history), "end")
         self.playing, self.sel = True, None
         self.next_turn()
@@ -252,9 +259,10 @@ class App:
         who = "CB"[self.state[7] ^ 1] if self.auto else " "
         self.log.insert("end", f"{who} {E.name(m):<14}{spent:.2f} s" + reply.get("depth", ""))
         self.log.see("end")
-        self.play(m)
+        self.play(m, spent, reply)
 
     def end(self, won, reason=""):
+        self.save_record(won, reason)
         self.playing = False
         color = "Bijeli" if won == 0 else "Crni"
         who = "naš agent" if won == self.agent_color else "protivnik"
@@ -269,7 +277,28 @@ class App:
 
         self.root.after(100, popup)
 
-    def play(self, m):
+    def save_record(self, won=None, reason=""):
+        path = self.record_path
+        data = dict(verzija=3, nas_agent=("bijeli", "crni")[self.agent_color],
+                    protivnik=self.opponent, potezi=self.records,
+                    pobjednik=None if won is None else ("bijeli", "crni")[won],
+                    razlog=reason)
+        try:
+            path.parent.mkdir(exist_ok=True)
+            tmp = path.with_suffix(".tmp")
+            tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf8")
+            tmp.replace(path)
+        except OSError as err:
+            print("Partija nije sacuvana:", err, file=sys.stderr)
+
+    def play(self, m, spent=None, reply=None):
+        reply = reply or {}
+        self.records.append(dict(boja=("bijeli", "crni")[self.state[7]],
+            potez=E.name(m), sekunde=spent, dubina=reply.get("done"),
+            pokusana=reply.get("attempt"), ocjena=reply.get("score"),
+            cvorovi=reply.get("nodes"), info=reply.get("info"),
+            tezine=reply.get("weights"), greska=reply.get("greska")))
+        self.save_record()
         self.history.append((self.state, m))
         self.state = E.apply(self.state, m)
         self.sel = None

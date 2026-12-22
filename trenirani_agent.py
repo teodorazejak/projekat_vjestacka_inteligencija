@@ -9,7 +9,7 @@ potez(tabla, boja, povlacenja, barikade) -> "e2-e3" ili "barikada e4"
 """
 import gc
 
-import engine_v2 as E
+import engine_v3 as E
 
 gc.disable()
 import json

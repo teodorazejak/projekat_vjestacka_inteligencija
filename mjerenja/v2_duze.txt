@@ -1,0 +1,41 @@
+Partije u toku, zavrseno 0/16
+Partije u toku, zavrseno 0/16
+Partije u toku, zavrseno 0/16
+Zavrseno 1/16 | pobjede 1 | jos oko 234 s u ovoj seriji
+Zavrseno 2/16 | pobjede 1 | jos oko 133 s u ovoj seriji
+Partije u toku, zavrseno 2/16
+Partije u toku, zavrseno 2/16
+Zavrseno 3/16 | pobjede 2 | jos oko 125 s u ovoj seriji
+Partije u toku, zavrseno 3/16
+Partije u toku, zavrseno 3/16
+Zavrseno 4/16 | pobjede 3 | jos oko 115 s u ovoj seriji
+Partije u toku, zavrseno 4/16
+Partije u toku, zavrseno 4/16
+Zavrseno 5/16 | pobjede 3 | jos oko 104 s u ovoj seriji
+Partije u toku, zavrseno 5/16
+Zavrseno 6/16 | pobjede 4 | jos oko 91 s u ovoj seriji
+Partije u toku, zavrseno 6/16
+Partije u toku, zavrseno 6/16
+Zavrseno 7/16 | pobjede 5 | jos oko 81 s u ovoj seriji
+Partije u toku, zavrseno 7/16
+Partije u toku, zavrseno 7/16
+Zavrseno 8/16 | pobjede 6 | jos oko 73 s u ovoj seriji
+Zavrseno 9/16 | pobjede 7 | jos oko 58 s u ovoj seriji
+Partije u toku, zavrseno 9/16
+Partije u toku, zavrseno 9/16
+Partije u toku, zavrseno 9/16
+Zavrseno 10/16 | pobjede 7 | jos oko 53 s u ovoj seriji
+Zavrseno 11/16 | pobjede 8 | jos oko 42 s u ovoj seriji
+Partije u toku, zavrseno 11/16
+Partije u toku, zavrseno 11/16
+Zavrseno 12/16 | pobjede 9 | jos oko 34 s u ovoj seriji
+Partije u toku, zavrseno 12/16
+Zavrseno 13/16 | pobjede 9 | jos oko 25 s u ovoj seriji
+Partije u toku, zavrseno 13/16
+Partije u toku, zavrseno 13/16
+Zavrseno 14/16 | pobjede 9 | jos oko 17 s u ovoj seriji
+Zavrseno 15/16 | pobjede 10 | jos oko 8 s u ovoj seriji
+Partije u toku, zavrseno 15/16
+Partije u toku, zavrseno 15/16
+Zavrseno 16/16 | pobjede 10 | jos oko 0 s u ovoj seriji
+90000: 10/16, poteza 1192, maksimum 0.3214 s

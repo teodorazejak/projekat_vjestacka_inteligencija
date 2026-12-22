@@ -9,10 +9,15 @@ potez(tabla, boja, povlacenja, barikade) -> "e2-e3" ili "barikada e4"
 """
 import gc
 
-import engine_v2 as E
+import engine_v3 as E
 
 gc.disable()
-agent = E.Agent()
+import json
+from pathlib import Path
+
+active = Path(__file__).with_name("aktivne.json")
+params = json.loads(active.read_text(encoding="utf8")) if active.exists() else {}
+agent = E.Agent(weights=params)
 
 
 def potez(tabla, boja, povlacenja, barikade):

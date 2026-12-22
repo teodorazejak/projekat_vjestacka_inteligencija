@@ -1,0 +1,215 @@
+Kandidat 1 od 12 {'race': 32.4, 'center': 4.05, 'barricade': 11.2}
+Partije u toku, zavrseno 0/10
+Zavrseno 1/10 | pobjede 0 | jos oko 60 s u ovoj seriji
+Zavrseno 2/10 | pobjede 1 | jos oko 36 s u ovoj seriji
+Zavrseno 3/10 | pobjede 2 | jos oko 21 s u ovoj seriji
+Zavrseno 4/10 | pobjede 2 | jos oko 14 s u ovoj seriji
+Zavrseno 5/10 | pobjede 3 | jos oko 10 s u ovoj seriji
+Zavrseno 6/10 | pobjede 4 | jos oko 7 s u ovoj seriji
+Zavrseno 7/10 | pobjede 5 | jos oko 6 s u ovoj seriji
+Zavrseno 8/10 | pobjede 5 | jos oko 4 s u ovoj seriji
+Zavrseno 9/10 | pobjede 6 | jos oko 2 s u ovoj seriji
+Zavrseno 10/10 | pobjede 7 | jos oko 0 s u ovoj seriji
+10000: 7/10, poteza 688, maksimum 0.1902 s
+Prihvacen
+Kandidat 2 od 12 {'race': 22.68, 'center': 4.05, 'barricade': 7.84, 'mobility': 1.4}
+Partije u toku, zavrseno 0/10
+Partije u toku, zavrseno 0/10
+Zavrseno 1/10 | pobjede 0 | jos oko 77 s u ovoj seriji
+Zavrseno 2/10 | pobjede 0 | jos oko 37 s u ovoj seriji
+Zavrseno 3/10 | pobjede 1 | jos oko 23 s u ovoj seriji
+Zavrseno 4/10 | pobjede 2 | jos oko 16 s u ovoj seriji
+Zavrseno 5/10 | pobjede 2 | jos oko 12 s u ovoj seriji
+Zavrseno 6/10 | pobjede 3 | jos oko 8 s u ovoj seriji
+Zavrseno 7/10 | pobjede 4 | jos oko 7 s u ovoj seriji
+Zavrseno 8/10 | pobjede 4 | jos oko 5 s u ovoj seriji
+Zavrseno 9/10 | pobjede 5 | jos oko 2 s u ovoj seriji
+Zavrseno 10/10 | pobjede 5 | jos oko 0 s u ovoj seriji
+10005: 5/10, poteza 736, maksimum 0.1668 s
+Zadrzan prethodni
+Kandidat 3 od 12 {'race': 32.4, 'center': 5.468, 'barricade': 7.84, 'mobility': 2.7}
+Partije u toku, zavrseno 0/10
+Partije u toku, zavrseno 0/10
+Zavrseno 1/10 | pobjede 1 | jos oko 89 s u ovoj seriji
+Zavrseno 2/10 | pobjede 1 | jos oko 41 s u ovoj seriji
+Zavrseno 3/10 | pobjede 1 | jos oko 24 s u ovoj seriji
+Zavrseno 4/10 | pobjede 1 | jos oko 16 s u ovoj seriji
+Zavrseno 5/10 | pobjede 1 | jos oko 11 s u ovoj seriji
+Zavrseno 6/10 | pobjede 1 | jos oko 8 s u ovoj seriji
+Partije u toku, zavrseno 6/10
+Zavrseno 7/10 | pobjede 2 | jos oko 8 s u ovoj seriji
+Zavrseno 8/10 | pobjede 3 | jos oko 5 s u ovoj seriji
+Zavrseno 9/10 | pobjede 4 | jos oko 2 s u ovoj seriji
+Zavrseno 10/10 | pobjede 4 | jos oko 0 s u ovoj seriji
+10010: 4/10, poteza 775, maksimum 0.1728 s
+Zadrzan prethodni
+Kandidat 4 od 12 {'race': 22.68, 'center': 4.05, 'barricade': 11.2, 'advance': 0.7, 'defended': 4.9}
+Partije u toku, zavrseno 0/10
+Zavrseno 1/10 | pobjede 1 | jos oko 65 s u ovoj seriji
+Zavrseno 2/10 | pobjede 1 | jos oko 38 s u ovoj seriji
+Zavrseno 3/10 | pobjede 1 | jos oko 22 s u ovoj seriji
+Zavrseno 4/10 | pobjede 1 | jos oko 14 s u ovoj seriji
+Zavrseno 5/10 | pobjede 1 | jos oko 11 s u ovoj seriji
+Zavrseno 6/10 | pobjede 1 | jos oko 8 s u ovoj seriji
+Partije u toku, zavrseno 6/10
+Zavrseno 7/10 | pobjede 1 | jos oko 7 s u ovoj seriji
+Zavrseno 8/10 | pobjede 2 | jos oko 5 s u ovoj seriji
+Zavrseno 9/10 | pobjede 2 | jos oko 2 s u ovoj seriji
+Zavrseno 10/10 | pobjede 3 | jos oko 0 s u ovoj seriji
+10015: 3/10, poteza 756, maksimum 0.2340 s
+Zadrzan prethodni
+Kandidat 5 od 12 {'race': 43.74, 'center': 4.05, 'barricade': 11.2, 'home': 6.3, 'passed': 1.35}
+Partije u toku, zavrseno 0/10
+Partije u toku, zavrseno 0/10
+Zavrseno 1/10 | pobjede 0 | jos oko 75 s u ovoj seriji
+Zavrseno 2/10 | pobjede 1 | jos oko 33 s u ovoj seriji
+Zavrseno 3/10 | pobjede 1 | jos oko 20 s u ovoj seriji
+Zavrseno 4/10 | pobjede 2 | jos oko 14 s u ovoj seriji
+Zavrseno 5/10 | pobjede 2 | jos oko 11 s u ovoj seriji
+Zavrseno 6/10 | pobjede 2 | jos oko 8 s u ovoj seriji
+Partije u toku, zavrseno 6/10
+Zavrseno 7/10 | pobjede 3 | jos oko 7 s u ovoj seriji
+Zavrseno 8/10 | pobjede 3 | jos oko 5 s u ovoj seriji
+Zavrseno 9/10 | pobjede 3 | jos oko 2 s u ovoj seriji
+Zavrseno 10/10 | pobjede 4 | jos oko 0 s u ovoj seriji
+10020: 4/10, poteza 717, maksimum 0.2450 s
+Zadrzan prethodni
+Kandidat 6 od 12 {'race': 43.74, 'center': 4.05, 'barricade': 11.2, 'passed': 0.7, 'retreat': 29.7}
+Partije u toku, zavrseno 0/10
+Partije u toku, zavrseno 0/10
+Zavrseno 1/10 | pobjede 0 | jos oko 84 s u ovoj seriji
+Zavrseno 2/10 | pobjede 0 | jos oko 38 s u ovoj seriji
+Zavrseno 3/10 | pobjede 0 | jos oko 23 s u ovoj seriji
+Zavrseno 4/10 | pobjede 0 | jos oko 15 s u ovoj seriji
+Zavrseno 5/10 | pobjede 1 | jos oko 11 s u ovoj seriji
+Zavrseno 6/10 | pobjede 1 | jos oko 8 s u ovoj seriji
+Partije u toku, zavrseno 6/10
+Zavrseno 7/10 | pobjede 1 | jos oko 7 s u ovoj seriji
+Zavrseno 8/10 | pobjede 2 | jos oko 5 s u ovoj seriji
+Zavrseno 9/10 | pobjede 3 | jos oko 2 s u ovoj seriji
+Zavrseno 10/10 | pobjede 3 | jos oko 0 s u ovoj seriji
+10025: 3/10, poteza 736, maksimum 0.2343 s
+Zadrzan prethodni
+Kandidat 7 od 12 {'race': 32.4, 'center': 5.468, 'barricade': 11.2, 'advance': 0.7, 'home': 6.3}
+Partije u toku, zavrseno 0/10
+Partije u toku, zavrseno 0/10
+Zavrseno 1/10 | pobjede 1 | jos oko 83 s u ovoj seriji
+Zavrseno 2/10 | pobjede 2 | jos oko 40 s u ovoj seriji
+Zavrseno 3/10 | pobjede 3 | jos oko 24 s u ovoj seriji
+Zavrseno 4/10 | pobjede 4 | jos oko 15 s u ovoj seriji
+Zavrseno 5/10 | pobjede 4 | jos oko 10 s u ovoj seriji
+Zavrseno 6/10 | pobjede 4 | jos oko 7 s u ovoj seriji
+Partije u toku, zavrseno 6/10
+Zavrseno 7/10 | pobjede 5 | jos oko 8 s u ovoj seriji
+Zavrseno 8/10 | pobjede 5 | jos oko 5 s u ovoj seriji
+Zavrseno 9/10 | pobjede 6 | jos oko 2 s u ovoj seriji
+Zavrseno 10/10 | pobjede 6 | jos oko 0 s u ovoj seriji
+10030: 6/10, poteza 743, maksimum 0.2470 s
+Prihvacen
+Kandidat 8 od 12 {'race': 32.4, 'center': 5.468, 'barricade': 11.2, 'advance': 0.7, 'home': 8.505, 'retreat': 15.4, 'finish': 15.4}
+Partije u toku, zavrseno 0/10
+Partije u toku, zavrseno 0/10
+Zavrseno 1/10 | pobjede 1 | jos oko 73 s u ovoj seriji
+Zavrseno 2/10 | pobjede 1 | jos oko 35 s u ovoj seriji
+Zavrseno 3/10 | pobjede 2 | jos oko 21 s u ovoj seriji
+Zavrseno 4/10 | pobjede 2 | jos oko 14 s u ovoj seriji
+Zavrseno 5/10 | pobjede 2 | jos oko 12 s u ovoj seriji
+Zavrseno 6/10 | pobjede 2 | jos oko 8 s u ovoj seriji
+Zavrseno 7/10 | pobjede 3 | jos oko 6 s u ovoj seriji
+Zavrseno 8/10 | pobjede 3 | jos oko 4 s u ovoj seriji
+Zavrseno 9/10 | pobjede 3 | jos oko 2 s u ovoj seriji
+Zavrseno 10/10 | pobjede 3 | jos oko 0 s u ovoj seriji
+10035: 3/10, poteza 672, maksimum 0.1914 s
+Zadrzan prethodni
+Kandidat 9 od 12 {'race': 43.74, 'center': 5.468, 'barricade': 11.2, 'advance': 0.7, 'home': 6.3, 'passed': 0.7, 'hanging': 19.6}
+Partije u toku, zavrseno 0/10
+Partije u toku, zavrseno 0/10
+Zavrseno 1/10 | pobjede 0 | jos oko 73 s u ovoj seriji
+Zavrseno 2/10 | pobjede 1 | jos oko 39 s u ovoj seriji
+Zavrseno 3/10 | pobjede 2 | jos oko 23 s u ovoj seriji
+Zavrseno 4/10 | pobjede 2 | jos oko 16 s u ovoj seriji
+Zavrseno 5/10 | pobjede 2 | jos oko 11 s u ovoj seriji
+Zavrseno 6/10 | pobjede 2 | jos oko 7 s u ovoj seriji
+Partije u toku, zavrseno 6/10
+Zavrseno 7/10 | pobjede 3 | jos oko 8 s u ovoj seriji
+Zavrseno 8/10 | pobjede 3 | jos oko 4 s u ovoj seriji
+Zavrseno 9/10 | pobjede 4 | jos oko 2 s u ovoj seriji
+Zavrseno 10/10 | pobjede 5 | jos oko 0 s u ovoj seriji
+10040: 5/10, poteza 730, maksimum 0.1671 s
+Zadrzan prethodni
+Kandidat 10 od 12 {'race': 32.4, 'center': 5.468, 'barricade': 7.84, 'advance': 0.7, 'home': 6.3, 'passed': 0.7, 'mobility': 2.7}
+Partije u toku, zavrseno 0/10
+Partije u toku, zavrseno 0/10
+Zavrseno 1/10 | pobjede 1 | jos oko 76 s u ovoj seriji
+Zavrseno 2/10 | pobjede 1 | jos oko 37 s u ovoj seriji
+Zavrseno 3/10 | pobjede 2 | jos oko 24 s u ovoj seriji
+Zavrseno 4/10 | pobjede 2 | jos oko 16 s u ovoj seriji
+Zavrseno 5/10 | pobjede 3 | jos oko 11 s u ovoj seriji
+Zavrseno 6/10 | pobjede 4 | jos oko 8 s u ovoj seriji
+Partije u toku, zavrseno 6/10
+Partije u toku, zavrseno 6/10
+Zavrseno 7/10 | pobjede 4 | jos oko 8 s u ovoj seriji
+Zavrseno 8/10 | pobjede 5 | jos oko 5 s u ovoj seriji
+Zavrseno 9/10 | pobjede 6 | jos oko 2 s u ovoj seriji
+Zavrseno 10/10 | pobjede 7 | jos oko 0 s u ovoj seriji
+10045: 7/10, poteza 766, maksimum 0.2155 s
+Prihvacen
+Kandidat 11 od 12 {'race': 32.4, 'center': 5.468, 'barricade': 5.488, 'advance': 0.7, 'home': 8.505, 'passed': 0.7, 'mobility': 2.7, 'wall_pressure': 16.2}
+Partije u toku, zavrseno 0/10
+Partije u toku, zavrseno 0/10
+Zavrseno 1/10 | pobjede 0 | jos oko 93 s u ovoj seriji
+Zavrseno 2/10 | pobjede 0 | jos oko 42 s u ovoj seriji
+Zavrseno 3/10 | pobjede 0 | jos oko 25 s u ovoj seriji
+Zavrseno 4/10 | pobjede 1 | jos oko 16 s u ovoj seriji
+Zavrseno 5/10 | pobjede 2 | jos oko 11 s u ovoj seriji
+Zavrseno 6/10 | pobjede 3 | jos oko 8 s u ovoj seriji
+Partije u toku, zavrseno 6/10
+Zavrseno 7/10 | pobjede 3 | jos oko 8 s u ovoj seriji
+Zavrseno 8/10 | pobjede 4 | jos oko 5 s u ovoj seriji
+Zavrseno 9/10 | pobjede 5 | jos oko 2 s u ovoj seriji
+Zavrseno 10/10 | pobjede 6 | jos oko 0 s u ovoj seriji
+10050: 6/10, poteza 783, maksimum 0.2871 s
+Prihvacen
+Kandidat 12 od 12 {'race': 32.4, 'center': 5.468, 'barricade': 5.488, 'advance': 0.7, 'home': 8.505, 'passed': 0.945, 'mobility': 2.7, 'wall_pressure': 11.34, 'finish': 29.7}
+Partije u toku, zavrseno 0/10
+Zavrseno 1/10 | pobjede 1 | jos oko 66 s u ovoj seriji
+Zavrseno 2/10 | pobjede 2 | jos oko 32 s u ovoj seriji
+Zavrseno 3/10 | pobjede 3 | jos oko 19 s u ovoj seriji
+Zavrseno 4/10 | pobjede 4 | jos oko 13 s u ovoj seriji
+Zavrseno 5/10 | pobjede 4 | jos oko 10 s u ovoj seriji
+Zavrseno 6/10 | pobjede 5 | jos oko 7 s u ovoj seriji
+Partije u toku, zavrseno 6/10
+Zavrseno 7/10 | pobjede 6 | jos oko 7 s u ovoj seriji
+Zavrseno 8/10 | pobjede 6 | jos oko 4 s u ovoj seriji
+Zavrseno 9/10 | pobjede 7 | jos oko 2 s u ovoj seriji
+Zavrseno 10/10 | pobjede 7 | jos oko 0 s u ovoj seriji
+10055: 7/10, poteza 704, maksimum 0.1656 s
+Prihvacen
+Sacuvano u kandidat.json. Prazne zagrade {} znace da su ostale pocetne tezine.
+Kontrola protiv V3 bez treninga {'race': 32.4, 'center': 5.468, 'barricade': 5.488, 'advance': 0.7, 'home': 8.505, 'passed': 0.945, 'mobility': 2.7, 'wall_pressure': 11.34, 'finish': 29.7}
+Partije u toku, zavrseno 0/20
+Partije u toku, zavrseno 0/20
+Zavrseno 1/20 | pobjede 1 | jos oko 164 s u ovoj seriji
+Zavrseno 2/20 | pobjede 2 | jos oko 84 s u ovoj seriji
+Zavrseno 3/20 | pobjede 3 | jos oko 59 s u ovoj seriji
+Zavrseno 4/20 | pobjede 4 | jos oko 42 s u ovoj seriji
+Zavrseno 5/20 | pobjede 4 | jos oko 34 s u ovoj seriji
+Zavrseno 6/20 | pobjede 5 | jos oko 28 s u ovoj seriji
+Partije u toku, zavrseno 6/20
+Zavrseno 7/20 | pobjede 5 | jos oko 33 s u ovoj seriji
+Zavrseno 8/20 | pobjede 6 | jos oko 30 s u ovoj seriji
+Zavrseno 9/20 | pobjede 6 | jos oko 24 s u ovoj seriji
+Zavrseno 10/20 | pobjede 6 | jos oko 20 s u ovoj seriji
+Zavrseno 11/20 | pobjede 7 | jos oko 18 s u ovoj seriji
+Zavrseno 12/20 | pobjede 7 | jos oko 15 s u ovoj seriji
+Partije u toku, zavrseno 12/20
+Zavrseno 13/20 | pobjede 8 | jos oko 16 s u ovoj seriji
+Zavrseno 14/20 | pobjede 9 | jos oko 12 s u ovoj seriji
+Zavrseno 15/20 | pobjede 10 | jos oko 10 s u ovoj seriji
+Zavrseno 16/20 | pobjede 11 | jos oko 8 s u ovoj seriji
+Zavrseno 17/20 | pobjede 12 | jos oko 5 s u ovoj seriji
+Zavrseno 18/20 | pobjede 13 | jos oko 3 s u ovoj seriji
+Partije u toku, zavrseno 18/20
+Zavrseno 19/20 | pobjede 14 | jos oko 2 s u ovoj seriji
+Zavrseno 20/20 | pobjede 14 | jos oko 0 s u ovoj seriji
+500000: 14/20, poteza 1526, maksimum 0.2054 s
