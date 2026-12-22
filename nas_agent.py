@@ -9,10 +9,10 @@ potez(tabla, boja, povlacenja, barikade) -> "e2-e3" ili "barikada e4"
 """
 import gc
 
-import engine as E
+import engine_v2 as E
 
 gc.disable()
-agent = E.Agent()
+agent = E.Agent(time_limit=2.5, max_depth=14)
 
 
 def potez(tabla, boja, povlacenja, barikade):

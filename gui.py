@@ -46,8 +46,8 @@ class Player:
 
     def read(self):
         for line in self.proc.stdout:
-            self.replies.put(json.loads(line))
-        self.replies.put({"greska": "agent se ugasio"})
+            self.replies.put((time.perf_counter(), json.loads(line)))
+        self.replies.put((time.perf_counter(), {"greska": "agent se ugasio"}))
 
     def ask(self, st):
         W, B, X = st[:3]
@@ -121,7 +121,7 @@ class App:
         self.last_label = label(font=("Consolas", 13, "bold"), height=2)
         self.clock = label(font=("Consolas", 12))
         self.resources = label(font=("Consolas", 9))
-        self.log = tk.Listbox(side, height=5, font=("Consolas", 10))
+        self.log = tk.Listbox(side, width=38, height=5, font=("Consolas", 10))
         self.log.pack(fill="x")
         tk.OptionMenu(side, self.theme, *THEMES, command=lambda _: self.draw()).pack(fill="x")
         self.reset()
@@ -215,8 +215,9 @@ class App:
             return
         self.status.config(text="Agent razmišlja…")
         player = self.players[self.state[7]]
+        t0 = time.perf_counter()
         player.ask(self.state)
-        self.poll(player, time.perf_counter(), self.gen)
+        self.poll(player, t0, self.gen)
 
     def poll(self, player, t0, gen):
         if gen != self.gen:
@@ -224,14 +225,19 @@ class App:
         spent = time.perf_counter() - t0
         self.clock.config(text=f"Vrijeme: {spent:.2f} s")
         try:
-            reply = player.replies.get_nowait()
+            received, reply = player.replies.get_nowait()
         except queue.Empty:
-            if self.auto and spent > LIMIT:
+            if self.auto and spent >= LIMIT:
                 self.end(self.state[7] ^ 1, f"Prekoračeno vrijeme ({LIMIT:.0f} s).")
             else:
                 self.job = self.root.after(20, self.poll, player, t0, gen)
             return
         self.job = None
+        spent = received - t0
+        self.clock.config(text=f"Vrijeme: {spent:.2f} s")
+        if self.auto and spent >= LIMIT:
+            self.end(self.state[7] ^ 1, f"Prekoračeno vrijeme ({spent:.2f} s).")
+            return
         moves = {E.name(m): m for m in E.legal_moves(self.state)}
         answer = str(reply.get("potez", reply.get("greska"))).strip().lower()
         m = moves.get(answer)
@@ -244,7 +250,7 @@ class App:
             player.close()
             self.players[self.state[7]] = Player(OUR_AGENT)
         who = "CB"[self.state[7] ^ 1] if self.auto else " "
-        self.log.insert("end", f"{who} {E.name(m):<14}{spent:.2f} s")
+        self.log.insert("end", f"{who} {E.name(m):<14}{spent:.2f} s" + reply.get("depth", ""))
         self.log.see("end")
         self.play(m)
 

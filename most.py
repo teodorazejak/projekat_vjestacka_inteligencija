@@ -16,6 +16,9 @@ for line in sys.stdin:
     d = json.loads(line)
     try:
         reply = {"potez": module.potez(d["tabla"], d["boja"], d["povlacenja"], d["barikade"])}
+        obj = getattr(module, "agent", None)
+        if hasattr(obj, "done"):
+            reply["depth"] = f" d={obj.done}/{obj.attempt}" if obj.attempt else " brzo"
     except Exception as err:
         reply = {"greska": repr(err)}
     out.write(json.dumps(reply) + "\n")
